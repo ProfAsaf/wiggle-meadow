@@ -23,7 +23,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.map((k) => (k === CACHE ? null : caches.delete(k))));
+    // other games on profasaf.github.io share this cache storage, so only this game's own old caches are deleted
+    await Promise.all(keys.map((k) => (k === CACHE || !k.startsWith('wiggle-meadow') ? null : caches.delete(k))));
     await self.clients.claim();
   })());
 });
